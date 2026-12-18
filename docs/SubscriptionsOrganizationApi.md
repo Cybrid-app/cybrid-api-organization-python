@@ -4,7 +4,7 @@ All URIs are relative to *https://organization.sandbox.cybrid.app*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_subscription**](SubscriptionsOrganizationApi.md#create_subscription) | **POST** /api/subscriptions/ | Create Subscription
+[**create_subscription**](SubscriptionsOrganizationApi.md#create_subscription) | **POST** /api/subscriptions | Create Subscription
 [**delete_subscription**](SubscriptionsOrganizationApi.md#delete_subscription) | **DELETE** /api/subscriptions/{subscription_guid} | Delete Subscription
 [**get_subscription**](SubscriptionsOrganizationApi.md#get_subscription) | **GET** /api/subscriptions/{subscription_guid} | Get Subscription 
 [**list_subscriptions**](SubscriptionsOrganizationApi.md#list_subscriptions) | **GET** /api/subscriptions | Get subscriptions list

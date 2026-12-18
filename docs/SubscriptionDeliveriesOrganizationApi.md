@@ -4,7 +4,7 @@ All URIs are relative to *https://organization.sandbox.cybrid.app*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_subscription_delivery**](SubscriptionDeliveriesOrganizationApi.md#create_subscription_delivery) | **POST** /api/subscription_deliveries/ | Create SubscriptionDelivery
+[**create_subscription_delivery**](SubscriptionDeliveriesOrganizationApi.md#create_subscription_delivery) | **POST** /api/subscription_deliveries | Create SubscriptionDelivery
 [**get_subscription_delivery**](SubscriptionDeliveriesOrganizationApi.md#get_subscription_delivery) | **GET** /api/subscription_deliveries/{subscription_delivery_guid} | Get Subscription Delivery 
 [**list_subscription_deliveries**](SubscriptionDeliveriesOrganizationApi.md#list_subscription_deliveries) | **GET** /api/subscription_deliveries | Get subscription deliveries list
 
@@ -26,6 +26,7 @@ import time
 import cybrid_api_organization
 from cybrid_api_organization.api import subscription_deliveries_organization_api
 from cybrid_api_organization.model.post_subscription_delivery import PostSubscriptionDelivery
+from cybrid_api_organization.model.idempotency_replayed import IdempotencyReplayed
 from cybrid_api_organization.model.subscription_delivery import SubscriptionDelivery
 from cybrid_api_organization.model.error_response import ErrorResponse
 from pprint import pprint
@@ -59,11 +60,21 @@ with cybrid_api_organization.ApiClient(configuration) as api_client:
         subscription_event_guid="subscription_event_guid_example",
         subscription_guid="subscription_guid_example",
     ) # PostSubscriptionDelivery | 
+    idempotency_key = IdempotencyKey("0") # str | A unique key, such as a UUID, that identifies this request and any retries of it. (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Create SubscriptionDelivery
         api_response = api_instance.create_subscription_delivery(post_subscription_delivery)
+        pprint(api_response)
+    except cybrid_api_organization.ApiException as e:
+        print("Exception when calling SubscriptionDeliveriesOrganizationApi->create_subscription_delivery: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Create SubscriptionDelivery
+        api_response = api_instance.create_subscription_delivery(post_subscription_delivery, idempotency_key=idempotency_key)
         pprint(api_response)
     except cybrid_api_organization.ApiException as e:
         print("Exception when calling SubscriptionDeliveriesOrganizationApi->create_subscription_delivery: %s\n" % e)
@@ -75,6 +86,7 @@ with cybrid_api_organization.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **post_subscription_delivery** | [**PostSubscriptionDelivery**](PostSubscriptionDelivery.md)|  |
+ **idempotency_key** | **str**| A unique key, such as a UUID, that identifies this request and any retries of it. | [optional]
 
 ### Return type
 
@@ -94,11 +106,13 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | SubscriptionDelivery created |  -  |
+**201** | SubscriptionDelivery created |  * Idempotency-Replayed -  <br>  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
+**409** | Conflict |  -  |
+**422** | Unprocessable Content |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
