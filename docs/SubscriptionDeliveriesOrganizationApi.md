@@ -26,7 +26,6 @@ import time
 import cybrid_api_organization
 from cybrid_api_organization.api import subscription_deliveries_organization_api
 from cybrid_api_organization.model.post_subscription_delivery import PostSubscriptionDelivery
-from cybrid_api_organization.model.idempotency_replayed import IdempotencyReplayed
 from cybrid_api_organization.model.subscription_delivery import SubscriptionDelivery
 from cybrid_api_organization.model.error_response import ErrorResponse
 from pprint import pprint
